@@ -14,6 +14,7 @@ YOLO26, OpenCV, Pushcut
 
 ## Features
 - Capture surf break footage from public beach cam video feed
+- Custom detection model for Malibu first point trained with Roboflow
 
 ## Project Structure
 ```
@@ -39,7 +40,6 @@ dawn-patrol/
 
 ## Future Improvements
 - Wave analysis using inference.
-- Custom model training for more accurate surfer detection.
 - Attach image capture to Pushcut notification.
 
 ## License
