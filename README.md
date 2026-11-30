@@ -10,7 +10,7 @@ Daily push notifications on surf conditions at my favorite local surf spot. Uses
 I wanted to get my hands dirty with some of the open source image capture and object detection models/libraries. My local surf spot can be incredibly crowded, making the 45 minutes of traffic unappealing. This project gives me daily updates on surfer count so I don't have to check local feeds.
 
 ## Tech Stack
-YOLO26, OpenCV, Pushcut
+YOLO26, Roboflow, OpenCV, Pushcut
 
 ## Features
 - Capture surf break footage from public beach cam video feed
@@ -20,11 +20,11 @@ YOLO26, OpenCV, Pushcut
 ```
 dawn-patrol/
 ├── .env             # stream url, Pushcut API keys, Pushcut URL, polygon mask path
-├── main.py          # orchestration / count averaging / scheduler
+├── main.py          # orchestration / count averaging / TODO: scheduler
 ├── capture.py       # HLS frame capture
 ├── detect.py        # masking, polygon filtering, YOLO inferencing 
 ├── notify.py        # Pushcut notifications
-└── store.py         # logging counts to JSON/SQLite
+└── store.py         # TODO: logging counts to JSON/SQLite
 ```
 
 ## What I've Learned So Far
