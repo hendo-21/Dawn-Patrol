@@ -6,3 +6,4 @@ yoloe-26l-seg.pt
 .DS_Store
 yolo26n.pt
 frames/
+config.py
