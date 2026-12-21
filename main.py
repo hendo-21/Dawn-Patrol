@@ -5,9 +5,11 @@ import time
 
 from roboflow import Roboflow
 from dotenv import load_dotenv
-from config import FRAME_CAP_COUNT, EXCLUSION_AREA_FILENAME
+from config import FRAME_CAP_COUNT, EXCLUSION_AREA_FILENAME, BEACH_STATION
 from capture import capture_frame
 from detect import detect_surfers, create_mask
+from notify import send_notification
+from water import get_water_status
 
 
 load_dotenv()
@@ -37,17 +39,12 @@ model = trained_models[0]
 
 
 def main():
-    avg_surfer_count = aggregate_surfer_counts()
-
-    """
     send_notification(
-        avg_surfer_count,
+        aggregate_surfer_counts(),
+        get_water_status(BEACH_STATION),
         os.getenv("PUSHCUT_API_KEY"),
-        os.getenv("PUSHCUT_URL")
+        os.getenv("PUSHCUT_URL"),
     )
-    """
-
-    print(avg_surfer_count)
 
 
 def capture_and_count():
