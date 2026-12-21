@@ -23,7 +23,7 @@ with open("frames/raw/new_mask.json", "r") as file:
 # Get the polygon points and convert to numpy array for use in fillPoly()
 # Open CV method fillPoly() precondition dtype must be signed 32bit int
 points = data["shapes"][0]["points"]
-EXCLUDED_AREA = np.array(points, dtype=np.int32)
+SURF_ZONE = np.array(points, dtype=np.int32)
 
 IMG_PATHS = {
     "frames/raw/frame_260319-130218.jpg": 47,
@@ -39,7 +39,7 @@ model = YOLO("yolo26n.pt")
 def main():
     for file in IMG_PATHS:
         frame = cv.imread(file)
-        masked_frame = create_mask(frame, EXCLUDED_AREA)
+        masked_frame = create_mask(frame, SURF_ZONE)
         result = test_confidence_thresholds(masked_frame)
         print_results(file, result)
 
@@ -49,7 +49,7 @@ def test_confidence_thresholds(masked_frame):
 
     # Run inference on the frame at each confidence level
     for conf_level in result:
-        result[conf_level] = detect_surfers(masked_frame, EXCLUDED_AREA, conf_level)
+        result[conf_level] = detect_surfers(masked_frame, SURF_ZONE, conf_level)
     return result
 
 
