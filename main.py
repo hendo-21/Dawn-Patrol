@@ -43,10 +43,15 @@ model = trained_models[0]
 
 def main():
     water_status = get_water_status(BEACH_STATION)
-    surfer_count = None if water_status == "Closed" else aggregate_surfer_counts()
+    if water_status == "Closed":
+        surfer_count, image_path = None, None
+    else:
+        surfer_count, image_path = aggregate_surfer_counts()
+
     send_notification(
         surfer_count,
         water_status,
+        image_path,
         os.getenv("PUSHCUT_API_KEY"),
         PUSHCUT_URL,
     )
@@ -68,21 +73,26 @@ def capture_and_count():
 
 
 def aggregate_surfer_counts():
-    # Capture 1 frame every FRAME_INTERVAL_S seconds
-    frame_count = 0
-    counts = []
-    while frame_count < FRAME_CAP_COUNT:
-        # Return None if there's an issue with frame capture
+    # Capture 1 frame every FRAME_INTERVAL_S seconds; each result is (count, annotated image path)
+    results = []
+    while len(results) < FRAME_CAP_COUNT:
         result = capture_and_count()
         if result is None:
-            return None
+            return None, None
 
-        counts.append(result)
-        frame_count += 1
+        results.append(result)
         time.sleep(FRAME_INTERVAL_S)
 
     # Avg surfer count to reduce noise
-    return int(sum(counts) / frame_count)
+    avg_count = int(sum(count for count, _ in results) / len(results))
+
+    # Attach the frame that best represents the morning: the one closest to the average
+    best_count, image_path = results[0]
+    for count, path in results:
+        if abs(count - avg_count) < abs(best_count - avg_count):
+            best_count, image_path = count, path
+
+    return avg_count, image_path
 
 
 if __name__ == "__main__":

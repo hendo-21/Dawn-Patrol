@@ -31,8 +31,9 @@ def detect_surfers(frame, surf_zone, model, conf=MODEL_CONFIDENCE):
     result = model.predict(masked_path, confidence=conf)
     predictions = result.json()["predictions"]
 
-    # Annotate frame with prediction boxes for debugging
-    result.save(f"frames/annotated/annotated_frame{file_timestamp}.jpg")
+    # Annotate frame with prediction boxes for debugging and the notification image
+    annotated_path = f"frames/annotated/annotated_frame{file_timestamp}.jpg"
+    result.save(annotated_path)
 
     surfer_ct = 0
     for pred in predictions:
@@ -40,4 +41,4 @@ def detect_surfers(frame, surf_zone, model, conf=MODEL_CONFIDENCE):
         if pred["class"] == "surfer" and cv.pointPolygonTest(surf_zone, center_point, False) >= 0:
             surfer_ct += 1
 
-    return surfer_ct
+    return surfer_ct, annotated_path
