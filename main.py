@@ -42,9 +42,11 @@ model = trained_models[0]
 
 
 def main():
+    water_status = get_water_status(BEACH_STATION)
+    surfer_count = None if water_status == "Closed" else aggregate_surfer_counts()
     send_notification(
-        aggregate_surfer_counts(),
-        get_water_status(BEACH_STATION),
+        surfer_count,
+        water_status,
         os.getenv("PUSHCUT_API_KEY"),
         PUSHCUT_URL,
     )

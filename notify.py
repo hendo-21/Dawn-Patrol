@@ -7,7 +7,9 @@ import requests
 
 
 def send_notification(surfer_count, water_status, api_key, endpoint_url):
-    if surfer_count is None:
+    if water_status == "Closed":
+        msg = "🚫 Water's closed today - contaminated. Stay out."
+    elif surfer_count is None:
         msg = "Could not get surfer count this morning. Check stream for issues."
     elif surfer_count <= 20:
         msg = f"🏄‍♂️ It's empty! There are approximately {surfer_count} in the water. Go get it!"
